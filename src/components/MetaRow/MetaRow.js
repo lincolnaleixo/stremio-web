@@ -8,6 +8,7 @@ const { default: Icon } = require('@stremio/stremio-icons/react');
 const { Button } = require('stremio/components');
 const CONSTANTS = require('stremio/common/CONSTANTS');
 const useTranslate = require('stremio/common/useTranslate');
+const extractRatings = require('stremio/common/extractRatings');
 const MetaRowPlaceholder = require('./MetaRowPlaceholder');
 const styles = require('./styles');
 
@@ -53,11 +54,13 @@ const MetaRow = ({ className, title, catalog, message, itemComponent, notificati
                         {
                             ReactIs.isValidElementType(itemComponent) ?
                                 items.slice(0, CONSTANTS.CATALOG_PREVIEW_SIZE).map((item, index) => {
+                                    const ratings = extractRatings(item.links);
                                     return React.createElement(itemComponent, {
                                         ...item,
                                         key: index,
                                         className: classnames(styles['meta-item'], styles['poster-shape-poster'], styles[`poster-shape-${item.posterShape}`]),
                                         notifications,
+                                        ratings,
                                     });
                                 })
                                 :

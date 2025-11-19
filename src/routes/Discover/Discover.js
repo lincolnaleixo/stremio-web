@@ -8,6 +8,7 @@ const { default: Icon } = require('@stremio/stremio-icons/react');
 const { useServices } = require('stremio/services');
 const { CONSTANTS, useBinaryState, useOnScrollToBottom, withCoreSuspender } = require('stremio/common');
 const { AddonDetailsModal, Button, DelayedRenderer, Image, MainNavBars, MetaItem, MetaPreview, ModalDialog, MultiselectMenu } = require('stremio/components');
+const extractRatings = require('stremio/common/extractRatings');
 const useDiscover = require('./useDiscover');
 const useSelectableInputs = require('./useSelectableInputs');
 const styles = require('./styles');
@@ -168,6 +169,7 @@ const Discover = ({ urlParams, queryParams }) => {
                                                 playname={selectedMetaItemIndex === index}
                                                 deepLinks={metaItem.deepLinks}
                                                 watched={metaItem.watched}
+                                                ratings={extractRatings(metaItem.links)}
                                                 data-index={index}
                                                 onClick={metaItemOnClick}
                                             />

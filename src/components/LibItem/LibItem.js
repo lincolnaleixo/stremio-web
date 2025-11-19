@@ -4,6 +4,7 @@ const React = require('react');
 const { useServices } = require('stremio/services');
 const PropTypes = require('prop-types');
 const MetaItem = require('stremio/components/MetaItem');
+const extractRatings = require('stremio/common/extractRatings');
 const { t } = require('i18next');
 
 const LibItem = ({ _id, removable, notifications, watched, ...props }) => {
@@ -14,6 +15,10 @@ const LibItem = ({ _id, removable, notifications, watched, ...props }) => {
         const count = notifications.items?.[_id]?.length ?? 0;
         return Math.min(Math.max(count, 0), 99);
     }, [_id, notifications]);
+
+    const ratings = React.useMemo(() => {
+        return extractRatings(props.links);
+    }, [props.links]);
 
     const options = React.useMemo(() => {
         return [
@@ -126,6 +131,7 @@ const LibItem = ({ _id, removable, notifications, watched, ...props }) => {
             newVideos={newVideos}
             options={options}
             optionOnSelect={optionOnSelect}
+            ratings={ratings}
         />
     );
 };
